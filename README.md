@@ -9,23 +9,17 @@ make setup
 
 ```
 
-*This installs all required Python packages (Pandas, SciPy, Matplotlib, Seaborn, and Streamlit) from `requirements.txt`.*
-
 2. **Execute the data pipeline:**
 ```bash
 make pipeline
 
 ```
 
-*This command runs `load_data.py` (which initializes the SQLite database and loads the CSV data) followed by `analysis.py` (which calculates relative frequencies, runs statistical T-tests, outputs `Statistical_Analysis.txt`, and generates the boxplot).*
-
 3. **Launch the interactive dashboard:**
 ```bash
 make dashboard
 
 ```
-
-*This starts a local Streamlit server. GitHub Codespaces should automatically prompt you to open the forwarded port (usually `http://localhost:8501`) in your browser.*
 
 ---
 
@@ -50,14 +44,11 @@ Secondly, I noticed each cell population was originally represented as a separat
 
 ## Code Structure Overview
 
-* **`load_data.py` (ETL Layer):** Handles the extraction of raw CSV data, transformation into normalized DataFrames, and loading into the SQLite database (`clinical_trial.db`). It safely overwrites the database if run multiple times.
-* **`analysis.py` (Analytics Layer):** Connects to the initialized database to perform queries.
-* It calculates relative frequencies and writes a `summary_table` directly back into the database.
-* It utilizes `scipy.stats` for Welch's independent t-tests, saving results to `Statistical_Analysis.txt`, and `seaborn` to render and save the `boxplot_miraclib_melanoma.png` visualization.
-* **`dashboard.py` (Presentation Layer):** A Streamlit application. It fetches the `summary_table` from SQLite and displays the generated assets (`.png` and `.txt`).
+* **`load_data.py`:** Handles the extraction of raw CSV data, transformation into normalized DataFrames, and loading into the SQLite database (`clinical_trial.db`). It safely overwrites the database if run multiple times.
+* **`analysis.py`:** Connects to the initialized database to perform queries. It calculates relative frequencies and writes a `summary_table` directly back into the database. It utilizes `scipy.stats` for Welch's independent t-tests, saving results to `Statistical_Analysis.txt`, and `seaborn` to render and save the `boxplot_miraclib_melanoma.png` visualization.
+* **`dashboard.py`:** A Streamlit application. It fetches the `summary_table` from SQLite and displays the generated assets (`.png` and `.txt`).
 
 I designed it this way to match the requested structure of 'make setup', 'make pipeline', and 'make dashboard' commands. It follows a logical progression from data ingestion to analysis to presentation.
----
 
 ## Dashboard Link
 

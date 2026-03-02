@@ -30,12 +30,6 @@ venv/
 *.swo
 *~
 
-# Data files
-*.db
-*.csv
-*.png
-*.jpg
-
 # OS
 .DS_Store
 Thumbs.db
