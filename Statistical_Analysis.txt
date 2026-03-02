@@ -1,0 +1,8 @@
+T-Test Results comparing Responders vs Non-Responders (Melanoma, Miraclib, PBMC):
+- b_cell: p-value = 0.17121 (Significant: No)
+- cd8_t_cell: p-value = 0.76847 (Significant: No)
+- cd4_t_cell: p-value = 0.00501 (Significant: Yes)
+- nk_cell: p-value = 0.19265 (Significant: No)
+- monocyte: p-value = 0.46584 (Significant: No)
+
+Conclusion: CD4 T-cells show a statistically significant difference (p < 0.05) between populations.
